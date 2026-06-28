@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bike Rental Analytics — Kogoya Yulinus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:        #0d1117;
+      --surface:   #161b22;
+      --border:    #21262d;
+      --accent:    #58a6ff;
+      --accent2:   #3fb950;
+      --accent3:   #f78166;
+      --accent4:   #d2a8ff;
+      --text:      #e6edf3;
+      --muted:     #7d8590;
+      --tag-bg:    #1f2937;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1.6;
+    }
+
+    /* ── HEADER ── */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    .nav-brand {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 2rem 4rem;
+    }
+    .hero-eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent4) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 580px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 2.5rem;
+    }
+    .badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.3rem 0.7rem;
+      color: var(--muted);
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.3rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn:hover { opacity: 0.85; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #0d1117; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* ── SECTION ── */
+    section { padding: 4rem 2rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+    .section-desc {
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 2.5rem;
+      font-size: 0.95rem;
+    }
+
+    /* ── ANALYTICS CARDS ── */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .a-card {
+      background: var(--surface);
+      padding: 1.8rem;
+      transition: background 0.2s;
+    }
+    .a-card:hover { background: #1c2330; }
+    .a-card-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .a-card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .a-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .a-card p {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .a-card .findings {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .a-card .findings ul { padding-left: 1rem; margin-top: 0.4rem; }
+    .a-card .findings li { margin-bottom: 0.3rem; }
+
+    .icon-desc { background: rgba(88,166,255,0.12); }
+    .icon-diag { background: rgba(247,129,102,0.12); }
+    .icon-clus { background: rgba(210,168,255,0.12); }
+    .icon-pred { background: rgba(63,185,80,0.12); }
+    .icon-pres { background: rgba(255,215,0,0.12); }
+
+    /* ── STAT BAR ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.4rem;
+    }
+    .stat-box .val {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--accent);
+    }
+    .stat-box .lbl {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    /* ── TECH STACK ── */
+    .stack-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .stack-chip {
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 0.4rem 1rem;
+      font-size: 0.83rem;
+      color: var(--text);
+    }
+
+    /* ── PIPELINE ── */
+    .pipeline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    .pipe-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.7rem 1.1rem;
+      font-size: 0.83rem;
+      font-weight: 500;
+    }
+    .pipe-arrow {
+      color: var(--muted);
+      padding: 0 0.4rem;
+      font-size: 1rem;
+    }
+
+    /* ── INSIGHT BOX ── */
+    .insight-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent2);
+      border-radius: 6px;
+      padding: 1.4rem 1.6rem;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+    .insight-box strong { color: var(--text); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .footer-inner p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .footer-inner a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 640px) {
+      .analytics-grid { grid-template-columns: 1fr; }
+      .pipeline { gap: 0.5rem; }
+      .pipe-arrow { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<header>
+  <div class="nav-inner">
+    <span class="nav-brand">~/bike-rental-analytics</span>
+    <ul class="nav-links">
+      <li><a href="#analytic">Analitik</a></li>
+      <li><a href="#insights">Temuan</a></li>
+      <li><a href="#stack">Tools</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-eyebrow">Tugas Business Intelligence · NIM 105012410007</p>
+  <h1>Bike Rental<br><span>Analytics Dashboard</span></h1>
+  <p class="hero-sub">
+    Mengubah data penyewaan sepeda harian menjadi business insight menggunakan pendekatan 5 tahap Business Intelligence — dari deskriptif hingga preskriptif.
+  </p>
+  <div class="hero-meta">
+    <span class="badge">Kogoya Yulinus</span>
+    <span class="badge">NIM: 105012410007</span>
+    <span class="badge">Dataset: day.csv · 731 baris</span>
+    <span class="badge">2011 – 2012</span>
+  </div>
+  <div class="hero-cta">
+    <a href="https://github.com" target="_blank" class="btn btn-primary">
+      <!-- GitHub icon -->
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      Lihat di GitHub
+    </a>
+    <a href="https://colab.research.google.com" target="_blank" class="btn btn-outline">
+      <!-- Colab icon -->
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      Buka di Colab
+    </a>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- STATS -->
+<section id="insights">
+  <div class="section-inner">
+    <p class="section-label">Ringkasan Dataset</p>
+    <h2 class="section-title">Angka Kunci</h2>
+    <p class="section-desc">Gambaran umum dataset penyewaan sepeda Capital Bikeshare Washington D.C.</p>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="val">731</div>
+        <div class="lbl">Total Hari Observasi</div>
+      </div>
+      <div class="stat-box">
+        <div class="val">~4.5K</div>
+        <div class="lbl">Rata-rata Sewa/Hari</div>
+      </div>
+      <div class="stat-box">
+        <div class="val">81.2%</div>
+        <div class="lbl">Pengguna Registered</div>
+      </div>
+      <div class="stat-box">
+        <div class="val">81%</div>
+        <div class="lbl">Akurasi Model Prediksi</div>
+      </div>
+      <div class="stat-box">
+        <div class="val">3</div>
+        <div class="lbl">Cluster Hari Ditemukan</div>
+      </div>
+    </div>
+
+    <div class="insight-box">
+      <strong>Kesimpulan Utama:</strong> Permintaan penyewaan sepeda sangat bergantung pada faktor lingkungan — suhu, cuaca, dan musim. Model klasifikasi Decision Tree dengan prediktor waktu dan cuaca mencapai akurasi <strong>~81%</strong> dalam memprediksi hari demand tinggi vs rendah. Musim Gugur mencatat rata-rata penyewaan tertinggi, sementara cuaca cerah selalu berkorelasi positif di semua musim.
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ANALYTICS PIPELINE -->
+<section id="analytic">
+  <div class="section-inner">
+    <p class="section-label">Alur Analitik</p>
+    <h2 class="section-title">5 Tahap Business Intelligence</h2>
+    <p class="section-desc">Pendekatan sistematis dari memahami data historis hingga menghasilkan rekomendasi bisnis yang dapat ditindaklanjuti.</p>
+
+    <div class="pipeline">
+      <div class="pipe-step">📊 Descriptive</div>
+      <span class="pipe-arrow">→</span>
+      <div class="pipe-step">🔍 Diagnostic</div>
+      <span class="pipe-arrow">→</span>
+      <div class="pipe-step">🔵 Clustering</div>
+      <span class="pipe-arrow">→</span>
+      <div class="pipe-step">🤖 Predictive</div>
+      <span class="pipe-arrow">→</span>
+      <div class="pipe-step">💡 Prescriptive</div>
+    </div>
+
+    <div class="analytics-grid">
+
+      <!-- 1. Descriptive -->
+      <div class="a-card">
+        <div class="a-card-num">01 / 05</div>
+        <div class="a-card-icon icon-desc">📊</div>
+        <h3>Descriptive Analytics</h3>
+        <p>Menjawab <em>"Apa yang sudah terjadi?"</em> — melalui visualisasi tren bulanan, komposisi pengguna, dan pola musiman.</p>
+        <div class="findings">
+          <strong style="color:var(--text)">Temuan:</strong>
+          <ul>
+            <li>Tren meningkat dari 2011, memuncak pertengahan 2012</li>
+            <li>81.2% pengguna adalah Registered</li>
+            <li>Fall tertinggi, Spring terendah rata-rata sewa</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2. Diagnostic -->
+      <div class="a-card">
+        <div class="a-card-num">02 / 05</div>
+        <div class="a-card-icon icon-diag">🔍</div>
+        <h3>Diagnostic Analytics</h3>
+        <p>Menjawab <em>"Mengapa hasilnya berbeda?"</em> — menganalisis pengaruh cuaca dan musim melalui heatmap pivot table.</p>
+        <div class="findings">
+          <strong style="color:var(--text)">Temuan:</strong>
+          <ul>
+            <li>Cuaca cerah → sewa tinggi di semua musim</li>
+            <li>Salju/hujan ringan drastis turunkan minat</li>
+            <li>Cuaca = faktor penentu utama permintaan</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3. Clustering -->
+      <div class="a-card">
+        <div class="a-card-num">03 / 05</div>
+        <div class="a-card-icon icon-clus">🔵</div>
+        <h3>Clustering (K-Means)</h3>
+        <p>Menemukan kelompok hari dengan karakteristik serupa menggunakan K=3 pada variabel suhu, kelembaban, angin, dan jumlah pengguna.</p>
+        <div class="findings">
+          <strong style="color:var(--text)">3 Cluster:</strong>
+          <ul>
+            <li><strong>Cluster 0</strong> — Moderate Demand Day</li>
+            <li><strong>Cluster 1</strong> — Low Demand Day (suhu rendah)</li>
+            <li><strong>Cluster 2</strong> — High Demand Day (suhu hangat)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4. Predictive -->
+      <div class="a-card">
+        <div class="a-card-num">04 / 05</div>
+        <div class="a-card-icon icon-pred">🤖</div>
+        <h3>Predictive Analytics</h3>
+        <p>Memprediksi kategori demand (Tinggi/Rendah) menggunakan <strong>Decision Tree Classifier</strong> dengan fitur musim, cuaca, dan kondisi harian.</p>
+        <div class="findings">
+          <strong style="color:var(--text)">Hasil:</strong>
+          <ul>
+            <li>Akurasi model: <strong>~81%</strong></li>
+            <li>Prediktor: season, workingday, weathersit, temp, hum, windspeed</li>
+            <li>Suhu & musim = fitur paling prediktif</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5. Prescriptive -->
+      <div class="a-card">
+        <div class="a-card-num">05 / 05</div>
+        <div class="a-card-icon icon-pres">💡</div>
+        <h3>Prescriptive Analytics</h3>
+        <p>Menjawab <em>"Apa yang sebaiknya dilakukan?"</em> — rekomendasi operasional berbasis insight dari tahap sebelumnya.</p>
+        <div class="findings">
+          <strong style="color:var(--text)">Rekomendasi:</strong>
+          <ul>
+            <li>Tambah armada saat Fall + cuaca cerah</li>
+            <li>Jadwalkan maintenance di Spring / cuaca buruk</li>
+            <li>Promo diskon weekend untuk konversi casual → registered</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- TECH STACK -->
+<section id="stack">
+  <div class="section-inner">
+    <p class="section-label">Tools & Teknologi</p>
+    <h2 class="section-title">Stack yang Digunakan</h2>
+    <p class="section-desc">Seluruh analisis dibangun dengan tools open-source dan dapat direproduksi melalui Google Colab.</p>
+    <div class="stack-list">
+      <span class="stack-chip">🐍 Python 3</span>
+      <span class="stack-chip">🐼 Pandas</span>
+      <span class="stack-chip">🔢 NumPy</span>
+      <span class="stack-chip">📊 Matplotlib</span>
+      <span class="stack-chip">🎨 Seaborn</span>
+      <span class="stack-chip">🤖 Scikit-learn</span>
+      <span class="stack-chip">📓 Jupyter Notebook</span>
+      <span class="stack-chip">☁️ Google Colab</span>
+      <span class="stack-chip">🐙 GitHub</span>
+      <span class="stack-chip">🌐 Cloudflare Pages</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <p style="font-weight:600;color:var(--text);margin-bottom:0.3rem">Kogoya Yulinus</p>
+      <p>NIM: 105012410007 · Tugas Business Intelligence</p>
+    </div>
+    <div style="text-align:right">
+      <p><a href="https://github.com" target="_blank">GitHub Repository</a></p>
+      <p style="margin-top:0.3rem"><a href="https://colab.research.google.com" target="_blank">Google Colab Notebook</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
